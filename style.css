@@ -259,7 +259,7 @@ button.vhs:hover{transform:translateX(-18px)}
 .team-hand span{display:block;margin-left:.7em}
 .team-title .doodle-zz{right:auto;left:62%;top:0}
 .doodle-star{width:60px;margin:26px 0 0 12%;transform:rotate(-10deg)}
-.slider-nav{display:flex;gap:10px;margin:-40px 0 0 46%}
+.slider-nav{display:none;gap:10px;margin:-40px 0 0 46%}
 .arrow{width:46px;height:46px;border-radius:50%;border:2px solid var(--yellow);display:grid;place-items:center;color:var(--yellow);transition:background .2s,color .2s}
 .arrow:hover{background:var(--yellow);color:#111}
 .arrow svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -356,6 +356,7 @@ button.vhs:hover{transform:translateX(-18px)}
   /* team */
   .team-in{padding:0 20px}
   .member{flex-basis:78%}
+  .slider-nav{display:flex}
   /* footer */
   .footer{min-height:560px}
   .footer-rug{height:520px;bottom:-40px}
