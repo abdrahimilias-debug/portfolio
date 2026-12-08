@@ -1,3 +1,13 @@
+// Первый экран показываем, когда загрузились шрифты и главные картинки (максимум 2,5 с)
+(() => {
+  const html = document.documentElement;
+  const imgs = [...document.querySelectorAll('.hero img')];
+  const imgReady = imgs.map((im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); })));
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const done = () => html.classList.remove('is-loading');
+  Promise.race([Promise.all([fontsReady, ...imgReady]), new Promise((r) => setTimeout(r, 2500))]).then(done);
+})();
+
 // Появление блоков при прокрутке
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {

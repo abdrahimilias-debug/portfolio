@@ -8,9 +8,11 @@
 <meta property="og:title" content="Рилсы, которые продают — Алматы">
 <meta property="og:description" content="Видеограф + SMM. Сценарии, съёмка, монтаж и публикация под ключ.">
 <meta property="og:image" content="img/shot1.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Shantell+Sans:wght@300;400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('is-loading')</script>
+<link rel="preload" href="fonts/Montserrat-cyrillic-JTUSjIg1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ShantellSans-cyrillic-FeVvS0pC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-cyrillic-UcC73Fwr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/carpet.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,10 +36,10 @@
       <a class="soc soc-badge" href="#prices"><small>Reels и SMM</small><b>Алматы</b></a>
     </div>
 
-    <div class="rug"><img src="img/carpet.jpg" alt=""></div>
+    <div class="rug"><img src="img/carpet.webp" alt="" fetchpriority="high" decoding="async"></div>
 
-    <img class="person p-video" src="img/video.webp" alt="Еркебулан, видеограф">
-    <img class="person p-smm" src="img/smm.webp" alt="Султан, SMM-специалист">
+    <img class="person p-video" fetchpriority="high" src="img/video.webp" alt="Еркебулан, видеограф">
+    <img class="person p-smm" fetchpriority="high" src="img/smm.webp" alt="Султан, SMM-специалист">
 
     <p class="hand name-video">Еркебулан<br>видеограф</p>
     <p class="hand name-smm">Султан<br>SMM</p>
@@ -83,13 +85,13 @@
 
     <div class="tv">
       <div class="tv-screen">
-        <video class="tv-bg" src="video/cosmo.mp4" poster="video/cosmo.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video class="tv-bg" src="video/cosmo.mp4" poster="video/cosmo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <video class="tv-video" src="video/cosmo.mp4" poster="video/cosmo.jpg" muted loop playsinline preload="metadata"></video>
         <div class="tv-scan"></div>
         <div class="tv-osd"><span class="rec"></span><span class="tv-osd-text">PLAY ▸ Косметолог</span></div>
         <button class="tv-sound" type="button" aria-pressed="false">Включить звук</button>
       </div>
-      <img class="tv-body" src="img/tv.webp" alt="Ретро-телевизор">
+      <img loading="lazy" decoding="async" class="tv-body" src="img/tv.webp" alt="Ретро-телевизор">
     </div>
 
     <div class="tapes">
@@ -115,12 +117,12 @@
     </div>
 
     <div class="collage">
-      <figure class="ph ph1 reveal"><img src="img/shot1.jpg" alt="Съёмка для цветочного магазина"></figure>
+      <figure class="ph ph1 reveal"><img loading="lazy" decoding="async" src="img/shot1.jpg" alt="Съёмка для цветочного магазина"></figure>
       <svg class="doodle d-arrow1" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26c8-12 18-18 32-20m0 0-8-4m8 4-6 7"/></svg>
-      <figure class="ph ph2 reveal"><img src="img/shot2.jpg" alt="Съёмка выпускного на сцене"></figure>
-      <figure class="ph ph3 reveal"><img src="img/shot4.jpg" alt="Съёмка в кабинете косметолога"></figure>
+      <figure class="ph ph2 reveal"><img loading="lazy" decoding="async" src="img/shot2.jpg" alt="Съёмка выпускного на сцене"></figure>
+      <figure class="ph ph3 reveal"><img loading="lazy" decoding="async" src="img/shot4.jpg" alt="Съёмка в кабинете косметолога"></figure>
       <svg class="doodle d-lines" viewBox="0 0 40 30" aria-hidden="true"><path d="M6 24 30 6M14 28 36 14"/></svg>
-      <figure class="ph ph4 reveal"><img src="img/shot3.jpg" alt="Портрет выпускницы"></figure>
+      <figure class="ph ph4 reveal"><img loading="lazy" decoding="async" src="img/shot3.jpg" alt="Портрет выпускницы"></figure>
     </div>
 
     <div class="reels-title reveal">
@@ -149,7 +151,7 @@
 
 <!-- ================= WIDE PHOTO ================= -->
 <section class="wide" aria-label="Съёмка выпускного">
-  <img src="img/crowd.jpg" alt="Выпускники в красных мантиях">
+  <img loading="lazy" decoding="async" src="img/crowd.webp" alt="Выпускники в красных мантиях">
 </section>
 
 <!-- ================= PRICES ================= -->
@@ -244,12 +246,12 @@
 
     <div class="team-track">
       <article class="member">
-        <div class="member-cover"><img src="img/video.webp" alt="Еркебулан"></div>
+        <div class="member-cover"><img loading="lazy" decoding="async" src="img/video.webp" alt="Еркебулан"></div>
         <p class="member-cap">«Еркебулан», видеограф</p>
         <p class="member-text">Съёмка, свет, монтаж и цветокоррекция. Отвечает за то, чтобы картинка выглядела дорого и цепляла с первой секунды.</p>
       </article>
       <article class="member">
-        <div class="member-cover"><img src="img/smm.webp" alt="Султан"></div>
+        <div class="member-cover"><img loading="lazy" decoding="async" src="img/smm.webp" alt="Султан"></div>
         <p class="member-cap">«Султан», SMM-специалист</p>
         <p class="member-text">Сценарии и хуки, тексты, публикации и анализ результатов. Отвечает за то, чтобы ролики приводили клиентов.</p>
       </article>
@@ -259,7 +261,7 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="footer" id="contact">
-  <div class="footer-rug"><img src="img/carpet.jpg" alt=""></div>
+  <div class="footer-rug"><img loading="lazy" decoding="async" src="img/carpet.webp" alt=""></div>
   <div class="footer-in">
     <div class="f-col">
       <p class="f-title">По вопросам сотрудничества:</p>
