@@ -24,12 +24,17 @@ tapes.forEach((tape) => {
     tv.classList.remove('switching'); void tv.offsetWidth; tv.classList.add('switching');
     tvVideo.src = tape.dataset.src;
     tvVideo.poster = tape.dataset.poster;
-    tvBg.src = tape.dataset.poster;
+    tvBg.src = tape.dataset.src;
+    tvBg.poster = tape.dataset.poster;
+    playSafe(tvBg);
     osd.textContent = 'PLAY ▸ ' + tape.dataset.title;
     playSafe(tvVideo);
     if (window.innerWidth <= 760) tv.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
+
+tvVideo.addEventListener('seeked', () => { tvBg.currentTime = tvVideo.currentTime; });
+tvVideo.addEventListener('play', () => { tvBg.currentTime = tvVideo.currentTime; playSafe(tvBg); });
 
 soundBtn.addEventListener('click', () => {
   tvVideo.muted = !tvVideo.muted;
@@ -39,7 +44,7 @@ soundBtn.addEventListener('click', () => {
 });
 
 new IntersectionObserver(([e]) => {
-  if (e.isIntersecting) playSafe(tvVideo); else tvVideo.pause();
+  if (e.isIntersecting) { playSafe(tvVideo); playSafe(tvBg); } else { tvVideo.pause(); tvBg.pause(); }
 }, { threshold: 0.35 }).observe(tv);
 
 // Карточки Reels: клик — играть со звуком, второй клик — пауза
