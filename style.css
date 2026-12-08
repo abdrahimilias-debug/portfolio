@@ -123,8 +123,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tag{position:absolute;z-index:6;font-family:var(--hand);font-weight:700;font-size:clamp(24px,2.4vw,34px);color:var(--ink);display:flex;align-items:flex-start;gap:4px;pointer-events:none}
 .tag span{text-shadow:0 0 6px #000,0 0 14px #000,0 2px 2px #000;line-height:.95}
 .tag svg{filter:drop-shadow(0 0 4px #000);width:70px;height:52px;fill:none;stroke:var(--yellow);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.tag-video{left:1%;top:52%;transform:rotate(-8deg);flex-direction:column-reverse}
-.tag-video svg{margin-left:70px;transform:scaleY(-1)}
+.tag-video{left:0;top:26%;transform:rotate(-8deg);flex-direction:column}
+.tag-video svg{margin-left:60px}
 .tag-smm{left:61%;top:12%;transform:rotate(6deg);flex-direction:column-reverse;align-items:flex-start}
 .tag-smm svg{transform:scaleY(-1)}
 
@@ -328,78 +328,9 @@ button.vhs:hover{transform:translateX(-18px) rotate(-1deg)}
 .contact-box > p:first-child{font-size:18px;color:#d8d2c7;margin-bottom:24px}
 .contact-links{display:flex;flex-wrap:wrap;gap:14px}
 .contact-note{margin-top:16px;font-family:var(--hand);font-size:24px;color:var(--yellow)}
-.copy{margin-top:80px;font-size:13px;color:#6f6a62;display:flex;flex-direction:column;gap:10px}
-.credit{font-size:11px;opacity:.75;max-width:900px;line-height:1.5}
+.copy{margin-top:80px;font-size:13px;color:#6f6a62;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.credit{font-size:11px;opacity:.8}
 .credit a{text-decoration:underline}
-
-
-/* ================= ПРЕДМЕТЫ И СВЕТ ================= */
-.prop{position:absolute;pointer-events:none;filter:drop-shadow(0 22px 28px rgba(0,0,0,.6))}
-
-/* засветки плёнки по углам */
-.leak{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:8;filter:blur(30px);animation:leak 5s ease-in-out infinite alternate}
-.leak-tl{left:-14%;top:-18%;width:46%;height:60%;
-  background:radial-gradient(closest-side,rgba(255,120,30,.55),rgba(255,60,20,.25) 55%,transparent)}
-.leak-br{right:-12%;bottom:-14%;width:42%;height:52%;
-  background:radial-gradient(closest-side,rgba(255,70,40,.45),rgba(255,160,40,.18) 55%,transparent);animation-delay:-2.5s}
-@keyframes leak{0%{opacity:.55;transform:scale(1)}40%{opacity:.9}55%{opacity:.7}100%{opacity:1;transform:scale(1.08)}}
-
-/* студийный свет слева сверху */
-.softbox{position:absolute;left:-4%;top:7%;height:62%;z-index:1;transform:rotate(-14deg);transform-origin:50% 0;
-  animation:personIn 1s .1s both}
-.softbox img{position:relative;height:100%;width:auto;max-width:none;z-index:2;
-  filter:drop-shadow(0 0 18px rgba(255,214,150,.9)) drop-shadow(0 0 60px rgba(255,170,60,.55)) brightness(1.15)}
-.softbox-beam{position:absolute;z-index:1;left:30%;top:4%;width:220%;height:70%;
-  background:radial-gradient(ellipse at 0% 25%,rgba(255,214,150,.42),rgba(255,170,70,.14) 45%,transparent 70%);
-  filter:blur(18px);mix-blend-mode:screen;transform:rotate(18deg);transform-origin:0 25%;
-  animation:flicker 4s infinite}
-@keyframes flicker{0%,100%{opacity:.9}7%{opacity:.6}9%{opacity:.95}48%{opacity:.85}50%{opacity:.55}53%{opacity:.9}}
-
-/* VHS-камера справа снизу */
-.camcorder{position:absolute;right:-1%;bottom:4%;width:min(330px,24%);z-index:6;transform:rotate(-10deg);
-  animation:personIn 1s 1.2s both}
-.camcorder img{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.7))}
-.rec-light{position:absolute;left:3.5%;top:23%;width:12px;height:12px;border-radius:50%;
-  background:#ff3b2f;box-shadow:0 0 10px 3px #ff3b2f,0 0 40px 12px rgba(255,59,47,.45);animation:blink 1.2s steps(2) infinite}
-
-/* «Зенит» на полке у телевизора */
-.prop-zenit{left:-90px;bottom:-18px;width:250px;z-index:4;transform:rotate(-8deg)}
-.prop-zenit.reveal.in{translate:0 0}
-
-/* Polaroid рядом с заголовком «Команда» */
-.team .wrap{position:relative}
-.prop-polaroid{right:2%;top:-60px;width:210px;transform:rotate(12deg);z-index:2}
-
-/* Nokia в контактах */
-.nokia{position:relative;width:150px;transform:rotate(10deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));flex:none;container-type:inline-size}
-.nokia img{width:100%;height:auto}
-.nokia-screen{position:absolute;left:17%;right:17%;top:27.5%;height:19%;border-radius:4px;
-  background:linear-gradient(180deg,#a9bf7a,#8fa762);box-shadow:inset 0 0 8px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  font-family:"Courier New",monospace;font-weight:700;color:#1f2a12;font-size:7.2cqw;line-height:1.15;text-align:center}
-.nokia-screen b{margin-top:3%;font-size:6.6cqw;border-top:1px solid rgba(31,42,18,.5);padding-top:2px;width:80%}
-.contact-inner{display:grid;grid-template-columns:auto minmax(0,440px) 150px;align-items:center;justify-content:space-between;gap:40px}
-.contact-inner .title-block{margin-bottom:0}
-.nokia{order:3}
-
-@media (max-width:1024px){
-  .prop-zenit{display:none}
-  .contact-inner{grid-template-columns:1fr 130px}
-  .contact-box{grid-column:1}
-  .nokia{grid-row:1;grid-column:2;width:130px}
-  .prop-polaroid{width:150px;top:-40px}
-}
-@media (max-width:760px){
-  .softbox{left:-12%;top:16%;height:34%}
-  .camcorder{width:34%;right:-4%;bottom:auto;top:52%}
-  .leak-tl{width:80%;height:40%}
-  .leak-br{width:80%;height:40%}
-  .tag-video{left:2%;top:2%;flex-direction:column}
-  .tag-video svg{transform:none}
-  .prop-polaroid{width:110px;top:-30px;right:-2%}
-  .contact-inner{grid-template-columns:1fr;justify-items:start}
-  .nokia{order:0;position:absolute;right:3%;top:-30px;margin:0;width:84px}
-}
 
 /* ---------- появление ---------- */
 .reveal{opacity:0;translate:0 36px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
